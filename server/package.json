@@ -1,0 +1,22 @@
+{
+  "name": "@gto/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc && node -e \"const fs=require('node:fs');fs.mkdirSync('dist/server/src/ai/wasm',{recursive:true});fs.cpSync('src/ai/wasm','dist/server/src/ai/wasm',{recursive:true});\"",
+    "start": "tsx src/index.ts",
+    "start:single": "tsx src/index.ts --single-port"
+  },
+  "dependencies": {
+    "@gto/shared": "*",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0"
+  }
+}

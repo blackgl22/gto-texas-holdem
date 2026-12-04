@@ -1,0 +1,28 @@
+{
+  "name": "gto-texas-holdem",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,CLIENT -c cyan,magenta \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "host": "npm run build --workspace=client && npm run start:single --workspace=server",
+    "build": "npm run build --workspace=shared && npm run build --workspace=server && npm run build --workspace=client",
+    "build:wasm": "cargo build --manifest-path solver-wasm/Cargo.toml --target wasm32-unknown-unknown --release && node -e \"const fs=require('node:fs');fs.mkdirSync('server/src/ai/wasm',{recursive:true});fs.copyFileSync('solver-wasm/target/wasm32-unknown-unknown/release/gto_solver_wasm.wasm','server/src/ai/wasm/gto_solver_wasm.wasm');\"",
+    "benchmark:arena": "tsx server/src/scripts/runArenaCli.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p shared/tsconfig.json --noEmit && tsc -p server/tsconfig.json --noEmit && tsc -p client/tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
